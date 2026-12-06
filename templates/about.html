@@ -1,1 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a1020"><title>About | TruthLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <nav class="navbar"><a class="brand" href="/"><span class="brand-mark">T</span><span>TRUTH<span class="brand-light">LENS</span><small>NEWS INTELLIGENCE</small></span></a><div class="nav-links"><a href="/">Analyzer</a><a class="active" href="/about">About project</a></div><span class="nav-status"><i></i> SYSTEM ONLINE</span></nav>
+  <main class="about-main">
+    <div class="eyebrow"><span class="pulse"></span> PROJECT OVERVIEW</div>
+    <h1>Technology behind<br><span>TruthLens.</span></h1>
+    <p class="hero-copy">An academic demonstration of machine-learning-based news text classification using Natural Language Processing.</p>
+    <div class="panel about-card">
+      <span class="overline">01 / OBJECTIVE</span><h2>What this project does</h2>
+      <p>TruthLens demonstrates how Natural Language Processing (NLP) and supervised machine learning can classify submitted text into two categories: Fake and Real, based on examples used during training.</p>
+      <span class="overline">02 / TECHNOLOGY</span><h2>Technology stack</h2>
+      <div class="tech-list"><span>Python</span><span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>TF-IDF</span><span>Logistic Regression</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <span class="overline">03 / WORKFLOW</span><h2>From input to output</h2>
+      <ol><li>User enters a news article or headline.</li><li>The saved TF-IDF vectorizer transforms the text.</li><li>The trained classifier generates a predicted label.</li><li>The website displays the model output.</li></ol>
+    </div>
+    <a class="back-link" href="/">← Return to analyzer</a>
+  </main>
+  <footer><span>© TruthLens · Academic project</span><span>Think critically. Verify independently.</span></footer>
+</body>
+</html>
 
