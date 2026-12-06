@@ -1,1 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a1020">
+  <title>TruthLens | AI News Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <nav class="navbar">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>TRUTH<span class="brand-light">LENS</span><small>NEWS INTELLIGENCE</small></span></a>
+    <div class="nav-links"><a class="active" href="/">Analyzer</a><a href="/about">About project</a></div>
+    <span class="nav-status"><i></i> SYSTEM ONLINE</span>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> AI-POWERED NEWS ANALYSIS</div>
+      <h1>Read smarter.<br><span>Question everything.</span></h1>
+      <p class="hero-copy">Analyze news text with a machine-learning model and get an instant classification preview.</p>
+      <div class="hero-points"><span><b>01</b> Paste a story</span><span><b>02</b> Run analysis</span><span><b>03</b> Review the result</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><span class="step">01</span><div><span class="overline">INPUT SOURCE</span><h2>Analyze news</h2></div></div><span class="tag">TEXT ANALYZER</span></div>
+        <form method="POST" action="/">
+          <label for="news_text">Article content <span>Required</span></label>
+          <textarea id="news_text" name="news_text" placeholder="Paste a headline or the full news article here..." required>{{ news_text }}</textarea>
+          <div class="input-meta"><span id="char-count">0 characters</span><button type="button" class="clear-btn" id="clear-btn">↺ Clear text</button></div>
+          <button class="submit-btn" type="submit"><span>Analyze this news</span><b>→</b></button>
+        </form>
+        {% if message %}<div class="notice error">{{ message }}</div>{% endif %}
+        <div class="privacy-note"><span>◇</span> Your submitted text is processed for this prediction and is not saved by this app.</div>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading"><div><span class="step">02</span><div><span class="overline">ANALYSIS OUTPUT</span><h2>Prediction result</h2></div></div><span class="live-tag">● LIVE RESULT</span></div>
+        {% if prediction %}
+          <div class="result-content">
+            <div class="result-top"><div class="result-icon {{ 'real' if prediction == 'Real' else 'fake' }}">{{ '✓' if prediction == 'Real' else '!' }}</div><span class="result-status">MODEL CLASSIFICATION</span></div>
+            <p class="result-label">The model classifies this text as</p>
+            <h3 class="{{ 'real-text' if prediction == 'Real' else 'fake-text' }}">{{ prediction }} News</h3>
+            {% if probability is not none %}
+            <div class="probability-row"><span>Model confidence score</span><strong>{{ probability }}%</strong></div>
+            <div class="meter"><span style="width: {{ probability }}%"></span></div>
+            {% endif %}
+            <div class="result-note"><b>Important:</b> This score reflects the model's estimate, not the factual accuracy of the story. Verify important claims using reliable independent sources.</div>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <div class="radar"><span></span><i></i><b></b></div>
+            <h3>Awaiting your input</h3>
+            <p>Your analysis will appear here. Add a news article and select Analyze to begin.</p>
+            <span class="waiting-chip"><i></i> READY TO ANALYZE</span>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="section-heading"><div><span class="overline">THE PROCESS</span><h2>How TruthLens works</h2></div><p>A simple machine-learning workflow<br>from text to prediction.</p></div>
+      <div class="how-grid">
+        <article><span class="how-number">01</span><div class="how-icon">⌁</div><h3>Text input</h3><p>Paste a headline or the full news article into the analyzer.</p></article>
+        <article><span class="how-number">02</span><div class="how-icon">▤</div><h3>Text processing</h3><p>TF-IDF converts the submitted words into numerical features.</p></article>
+        <article><span class="how-number">03</span><div class="how-icon">✳</div><h3>Classification</h3><p>Logistic Regression predicts a Real or Fake class.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>© TruthLens · Academic project</span><span>Think critically. Verify independently.</span></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
 
